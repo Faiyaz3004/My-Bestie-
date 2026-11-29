@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100711">
+<title>Be My Bestfriend 🥺❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap');
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#100711;color:#fff}
+body{font-family:'Cormorant Garamond',serif}
+#stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 25%,#42213b,#100711 70%)}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.vignette,#stars,.film-grain,.lens-glow{position:absolute;inset:0;pointer-events:none}
+#stars{z-index:1;background-image:radial-gradient(#fff 1px,transparent 1.7px),radial-gradient(#ffd9e7 1px,transparent 1.8px);background-size:97px 83px,151px 127px;background-position:0 0,37px 22px;opacity:.5;animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.9}}
+.vignette{z-index:2;background:radial-gradient(ellipse at center,transparent 45%,#080409aa 100%)}
+.lens-glow{z-index:2;background:radial-gradient(ellipse at 50% 45%,transparent 30%,#16020d33 72%,#050208aa 100%);mix-blend-mode:screen;opacity:.55}
+.film-grain{z-index:3;opacity:.1;background-image:repeating-linear-gradient(0deg,#fff1 0,transparent 1px,transparent 3px),repeating-linear-gradient(90deg,#fff1 0,transparent 1px,transparent 4px);mix-blend-mode:soft-light}
+#copy{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;pointer-events:none;z-index:4;transition:opacity 1s,transform 1s}
+#copy.hide{opacity:0;transform:scale(1.05)}
+.kicker{font-size:clamp(.7rem,2vw,.95rem);letter-spacing:.38em;text-transform:uppercase;color:#f4c4d4;text-shadow:0 2px 12px #000}
+h1{font:clamp(3.4rem,11vw,7.5rem)/.95 'Great Vibes',cursive;color:#ffd1df;text-shadow:0 5px 25px #8e1e50,0 0 45px #ff6c9c;margin:18px 0}
+#copy p{font-size:clamp(1rem,3vw,1.4rem);color:#ffe9ef;text-shadow:0 2px 12px #000;max-width:600px;margin:0 auto}
+
+button{position:absolute;z-index:8;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translateX(-50%);border:1px solid #f5bfd0;border-radius:50px;padding:14px 30px;color:#fff;background:linear-gradient(135deg,#a72b58,#4b1638);font:1.15rem 'Cormorant Garamond',serif;letter-spacing:.04em;box-shadow:0 8px 30px #0009,0 0 25px #ff4d8066;cursor:pointer;white-space:nowrap}
+button:active{transform:translateX(-50%) scale(.97)}
+#hint{position:absolute;z-index:4;bottom:20px;left:50%;transform:translateX(-50%);font-size:.9rem;color:#f7d7e1;letter-spacing:.1em;text-shadow:0 2px 8px #000;opacity:.85;white-space:nowrap}
+.cinema-bar{position:absolute;left:0;width:100%;height:5.5vh;background:#030205;z-index:6;pointer-events:none}
+.cinema-bar.top{top:0}.cinema-bar.bottom{bottom:0}
+@media(max-width:520px){#hint{bottom:82px;font-size:.78rem}}
+
+/* Music Toggle Button */
+#musicBtn{
+ position:fixed;top:max(18px,env(safe-area-inset-top));right:18px;
+ left:auto;bottom:auto;transform:none;z-index:16;
+ padding:9px 16px;font-size:.95rem;border-radius:999px;
+ background:rgba(70,12,30,.75);border:1px solid rgba(255,150,180,.55);
+ box-shadow:0 4px 18px rgba(0,0,0,.5);
+}
+#musicBtn:active{transform:scale(.96)}
+
+/* Cute Room Note Toast (Gift & Bouquet) */
+#roomNoteToast{
+ position:fixed;top:max(68px,env(safe-area-inset-top));left:50%;
+ transform:translate(-50%,-16px) scale(.94);
+ z-index:17;pointer-events:none;
+ width:min(440px,90vw);text-align:center;
+ padding:13px 22px;border-radius:18px;
+ background:linear-gradient(135deg,rgba(145,14,48,.95),rgba(68,5,24,.96));
+ border:1.5px solid rgba(255,205,135,.8);
+ color:#fff4f7;font-size:clamp(1rem,3.2vw,1.22rem);font-style:italic;line-height:1.45;
+ box-shadow:0 12px 34px rgba(0,0,0,.78),0 0 24px rgba(255,65,120,.5);
+ opacity:0;visibility:hidden;
+ transition:opacity .35s ease,transform .35s cubic-bezier(.22,.85,.36,1),visibility .35s ease;
+}
+#roomNoteToast.show{
+ opacity:1;visibility:visible;
+ transform:translate(-50%,0) scale(1);
+}
+
+/* Floating Hearts & Touch Sparkles Container */
+#heartsLayer{position:fixed;inset:0;z-index:11;pointer-events:none;overflow:hidden}
+.floating-heart{
+ position:absolute;bottom:-30px;font-size:clamp(1.2rem,4vw,2.1rem);
+ animation:floatUp var(--dur,3.6s) ease-out forwards;
+ filter:drop-shadow(0 0 10px rgba(255,40,90,.8));
+}
+@keyframes floatUp{
+ 0%{transform:translateY(0) scale(.5) rotate(-10deg);opacity:0}
+ 18%{opacity:1}
+ 100%{transform:translateY(-105vh) translateX(var(--drift,0px)) scale(1.25) rotate(18deg);opacity:0}
+}
+.touch-sparkle{
+ position:fixed;pointer-events:none;z-index:15;
+ font-size:var(--sz,1.2rem);
+ transform:translate(-50%,-50%) scale(.4);
+ animation:sparkleBurst var(--dur,.95s) cubic-bezier(.16,.84,.44,1) forwards;
+ filter:drop-shadow(0 0 10px rgba(255,215,110,.9)) drop-shadow(0 0 8px rgba(255,50,100,.75));
+}
+@keyframes sparkleBurst{
+ 0%{opacity:1;transform:translate(-50%,-50%) scale(.45) rotate(0deg)}
+ 65%{opacity:1}
+ 100%{opacity:0;transform:translate(calc(-50% + var(--tx,0px)),calc(-50% + var(--ty,-60px))) scale(1.25) rotate(var(--rot,35deg))}
+}
+
+/* Red Letter Modal */
+#letterModal{
+ position:fixed;inset:0;z-index:12;display:grid;place-items:center;padding:20px;
+ background:rgba(28,2,8,.78);backdrop-filter:blur(6px);
+ opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s ease;
+}
+#letterModal.open{opacity:1;visibility:visible}
+.letter-card{
+ position:relative;width:min(480px,92vw);max-height:82vh;overflow-y:auto;
+ background:linear-gradient(165deg,#d91638,#8f071f 65%,#5e0313);
+ border:2px solid #ff5c77;border-radius:18px;
+ padding:32px 26px 28px;color:#fff5f7;text-align:center;
+ box-shadow:0 20px 60px rgba(0,0,0,.88),0 0 42px rgba(255,23,68,.55);
+ transform:translateY(24px) scale(.95);transition:transform .45s ease;
+}
+#letterModal.open .letter-card{transform:translateY(0) scale(1)}
+.letter-seal{font-size:2.2rem;margin-bottom:6px;filter:drop-shadow(0 0 14px rgba(255,30,70,.9))}
+.letter-card h3{
+ font-family:'Great Vibes',cursive;font-size:clamp(2.4rem,8vw,3.4rem);
+ color:#ffe3e8;text-shadow:0 2px 14px rgba(90,0,18,.85);margin:4px 0 14px;font-weight:400;line-height:1.1;
+}
+.letter-card .letter-body{
+ font-size:clamp(1.05rem,3vw,1.25rem);line-height:1.65;color:#fff8fa;
+ text-shadow:0 1px 8px rgba(70,0,14,.75);
+ font-style:italic;margin:0 0 22px;white-space:pre-line;min-height:130px;
+}
+.letter-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.close-letter,#skipAnimBtn{
+ position:static;transform:none;display:inline-block;
+ padding:10px 22px;font-size:1rem;
+ background:linear-gradient(135deg,#ff1e42,#9e061e);
+ border:1px solid #ff99ab;
+ box-shadow:0 6px 22px rgba(0,0,0,.55),0 0 18px rgba(255,40,75,.55);
+}
+#skipAnimBtn{
+ background:rgba(48,4,16,.78);
+ border:1px solid rgba(255,175,195,.55);
+ box-shadow:0 4px 14px rgba(0,0,0,.45);
+}
+.close-letter:active,#skipAnimBtn:active{transform:scale(.96)}
+</style>
+</head>
+<body>
+<main id="stage">
+ <div id="stars"></div><canvas id="world"></canvas>
+ <div class="vignette"></div><div class="lens-glow"></div><div class="film-grain"></div>
+ <div class="cinema-bar top"></div><div class="cinema-bar bottom"></div>
+ <button type="button" id="musicBtn" aria-label="Toggle music">♪ Music: On</button>
+ <div id="roomNoteToast" role="status" aria-live="polite"></div>
+ <div id="heartsLayer"></div>
+ <section id="copy"><div><div class="kicker">A world made only for you</div><h1>Enter, My Prettypie</h1><p>Tonight, let the roses guide you to a little surprise. ♡</p></div></section>
+ <div id="hint">A little world, created just for you ♡</div>
+ <button id="start">Unseal The World ♡</button>
+</main>
+
+<!-- Put your song file in the same folder as "song.mp3" -->
+<audio id="bgSong" src="song.mp3" loop preload="auto"></audio>
+
+<!-- Red Love Letter Popup -->
+<div id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+ <div class="letter-card">
+  <div class="letter-seal">💌</div>
+  <h3 id="letterTitle">My Beloved Prettypie</h3>
+  <p class="letter-body" id="letterText"></p>
+  <div class="letter-actions">
+   <button type="button" id="skipAnimBtn">Skip Animation</button>
+   <button type="button" class="close-letter" id="closeLetter">Close Letter ♡</button>
+  </div>
+ </div>
+</div>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+
+// Customize the golden sign above the entrance rose gate here:
+const GATE_TEXT = '🔐❤️💫';
+// Audio: Plays "song.mp3" if found, otherwise falls back to soft Web Audio piano
+const bgSong=document.querySelector('#bgSong');
+bgSong.volume=0.75;
+let audioCtx=null, musicEnabled=true, musicTimer=null, usingCustomSong=false;
+const musicBtn=document.querySelector('#musicBtn');
+
+const notes=[
+ 261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63,
+ 220.00, 261.63, 329.63, 440.00, 493.88, 440.00, 329.63, 261.63,
+ 174.61, 220.00, 261.63, 349.23, 392.00, 349.23, 261.63, 220.00,
+ 196.00, 246.94, 293.66, 392.00, 440.00, 392.00, 293.66, 246.94
+];
+let noteIdx=0;
+
+function playSoftNote(freq){
+ if(!audioCtx || !musicEnabled || usingCustomSong) return;
+ const now=audioCtx.currentTime;
+ const osc=audioCtx.createOscillator();
+ const gain=audioCtx.createGain();
+ osc.type='sine';
+ osc.frequency.setValueAtTime(freq, now);
+ gain.gain.setValueAtTime(0.0001, now);
+ gain.gain.exponentialRampToValueAtTime(0.045, now+0.08);
+ gain.gain.exponentialRampToValueAtTime(0.0001, now+1.45);
+ osc.connect(gain);
+ gain.connect(audioCtx.destination);
+ osc.start(now);
+ osc.stop(now+1.5);
+}
+
+function startFallbackPiano(){
+ if(usingCustomSong) return;
+ if(!audioCtx){
+  const AudioContext=window.AudioContext || window.webkitAudioContext;
+  if(AudioContext) audioCtx=new AudioContext();
+ }
+ if(audioCtx && audioCtx.state==='suspended') audioCtx.resume();
+ if(musicTimer) clearInterval(musicTimer);
+ playSoftNote(notes[noteIdx % notes.length]);
+ noteIdx++;
+ musicTimer=setInterval(()=>{
+  if(musicEnabled && !usingCustomSong){
+   playSoftNote(notes[noteIdx % notes.length]);
+   noteIdx++;
+  }
+ }, 560);
+}
+
+function startRomanticMusic(){
+ if(!musicEnabled) return;
+ bgSong.play().then(()=>{
+  usingCustomSong=true;
+  if(musicTimer) clearInterval(musicTimer);
+ }).catch(()=>{
+  usingCustomSong=false;
+  startFallbackPiano();
+ });
+}
+
+musicBtn.addEventListener('click', ()=>{
+ musicEnabled=!musicEnabled;
+ musicBtn.textContent = musicEnabled ? '♪ Music: On' : '♪ Music: Off';
+ if(musicEnabled){
+  startRomanticMusic();
+ }else{
+  bgSong.pause();
+ }
+});
+
+const canvas=document.querySelector('#world');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+renderer.setSize(innerWidth,innerHeight);
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.18;
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color('#211a28');
+scene.fog=new THREE.FogExp2('#211a28',.012);
+const camera=new THREE.PerspectiveCamera(43,innerWidth/innerHeight,.1,180);
+camera.position.set(0,5.2,18);
+
+const mat=(c,r=.8,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+scene.add(new THREE.HemisphereLight(0xffe3eb,0x182319,1.55));
+const sun=new THREE.DirectionalLight(0xffd9c0,2.2);
+sun.position.set(-8,14,7);sun.castShadow=true;sun.shadow.mapSize.set(1536,1536);sun.shadow.camera.left=-24;sun.shadow.camera.right=24;sun.shadow.camera.top=24;sun.shadow.camera.bottom=-24;scene.add(sun);
+const moon=new THREE.Mesh(new THREE.SphereGeometry(1.1,32,24),new THREE.MeshBasicMaterial({color:'#fff0dc'}));
+moon.position.set(11,13,-30);scene.add(moon);
+const moonLight=new THREE.PointLight(0xffd7c0,18,55);moonLight.position.copy(moon.position);scene.add(moonLight);
+
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(110,110),mat('#21151d',.98));
+ground.rotation.x=-Math.PI/2;ground.position.y=-.12;ground.receiveShadow=true;scene.add(ground);
+
+// =========================================================================
+// SHOOTING STARS IN THE NIGHT SKY
+// =========================================================================
+const shootingStars=[];
+for(let i=0;i<5;i++){
+ const sGeo=new THREE.CylinderGeometry(0.01, 0.055, 2.4, 6);
+ sGeo.rotateZ(Math.PI / 3);
+ const sMat=new THREE.MeshBasicMaterial({color:'#fff3d6', transparent:true, opacity:0});
+ const star=new THREE.Mesh(sGeo, sMat);
+ star.userData={
+  active:false,
+  cooldown: 1.5 + i * 2.6,
+  vx: -18 - Math.random()*8,
+  vy: -9 - Math.random()*5,
+  life: 0
+ };
+ scene.add(star);
+ shootingStars.push(star);
+}
+
+// =========================================================================
+// GOLDEN FIREFLIES ALONG THE ROSE GARDEN
+// =========================================================================
+const fireflies=[];
+const fireflyGeo=new THREE.SphereGeometry(0.045, 8, 8);
+for(let i=0;i<55;i++){
+ const fMat=new THREE.MeshBasicMaterial({color:'#ffd86b', transparent:true, opacity:0.85});
+ const ff=new THREE.Mesh(fireflyGeo, fMat);
+ ff.position.set(
+  (Math.random()-.5)*13,
+  0.35 + Math.random()*2.8,
+  6 - Math.random()*54
+ );
+ ff.userData={
+  baseX: ff.position.x,
+  baseY: ff.position.y,
+  baseZ: ff.position.z,
+  phase: Math.random()*Math.PI*2,
+  speed: 0.7 + Math.random()*1.1
+ };
+ scene.add(ff);
+ fireflies.push(ff);
+}
+
+// Rose model
+const petalMaterials=['#790d2c','#a3133b','#c32951','#e04b70'].map(c=>mat(c,.45));
+const stemMat=mat('#244d2c'),leafMat=mat('#32683b',.65);
+function petalShape(){
+ const s=new THREE.Shape();s.moveTo(0,0);s.bezierCurveTo(-.38,.12,-.47,.72,-.12,.94);s.bezierCurveTo(.02,1.02,.38,.7,.32,.38);s.bezierCurveTo(.29,.16,.14,.05,0,0);return new THREE.ShapeGeometry(s,10);
+}
+const petalGeo=petalShape();
+function rose(x,y,z,size=1){
+ const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(size);
+ const stem=new THREE.Mesh(new THREE.CylinderGeometry(.025,.045,.72,7),stemMat);stem.position.y=-.35;g.add(stem);
+ for(let j=0;j<2;j++){const leaf=new THREE.Mesh(new THREE.SphereGeometry(1,10,8),leafMat);leaf.scale.set(.28,.065,.12);leaf.position.set(j?-.16:.16,-.34-j*.12,0);leaf.rotation.z=j?-.5:.5;g.add(leaf);}
+ for(let layer=0;layer<3;layer++){
+  const count=[5,7,8][layer];
+  for(let i=0;i<count;i++){
+   const p=new THREE.Mesh(petalGeo,petalMaterials[(i+layer)%4]);
+   const a=i/count*Math.PI*2+layer*.4;
+   p.scale.setScalar([.29,.39,.47][layer]);
+   p.position.set(Math.cos(a)*(.02+layer*.075),.08+layer*.09,Math.sin(a)*(.02+layer*.075));
+   p.rotation.set(-.15+layer*.15,a,Math.cos(a)*.2);g.add(p);
+  }
+ }
+ const center=new THREE.Mesh(new THREE.SphereGeometry(.13,12,10),mat('#5b071f',.4));center.position.y=.36;g.add(center);
+ g.rotation.y=Math.random()*Math.PI*2;scene.add(g);return g;
+}
+const roses=[];
+for(const side of [-1,1]){
+ for(let i=0;i<54;i++){
+  const z=-i*.94-1.25,x=side*(3.25+Math.random()*1.15);
+  roses.push(rose(x,.34+Math.random()*.12,z,.72+Math.random()*.48));
+ }
+ for(let i=0;i<34;i++){
+  const z=-i*1.48-1.8+(Math.random()-.5)*.35,x=side*(4.55+Math.random()*1.05);
+  roses.push(rose(x,.32+Math.random()*.12,z,.55+Math.random()*.38));
+ }
+}
+
+// Path: stone walkway, pale pebble borders and rose petals
+const path=new THREE.Mesh(new THREE.PlaneGeometry(4.25,67),mat('#b7a9a0',.9));
+path.rotation.x=-Math.PI/2;path.position.set(0,-.035,-24);path.receiveShadow=true;scene.add(path);
+for(const x of [-2.22,2.22]){
+ const edging=new THREE.Mesh(new THREE.BoxGeometry(.12,.08,67),mat('#e5d9c8',.75));edging.position.set(x,.015,-24);scene.add(edging);
+ const pebbleMat=mat('#eee9df',.9);
+ for(let i=0;i<240;i++){
+  const pebble=new THREE.Mesh(new THREE.SphereGeometry(.09+Math.random()*.07,7,6),pebbleMat);
+  pebble.scale.y=.65;pebble.position.set(x+(Math.random()-.5)*.32,.035,-56+Math.random()*64);scene.add(pebble);
+ }
+}
+const fallenPetalMats=['#8e1237','#b51e49','#d63d62'].map(c=>mat(c,.7));
+for(let i=0;i<230;i++){
+ const p=new THREE.Mesh(new THREE.SphereGeometry(1,7,5),fallenPetalMats[i%3]);
+ p.scale.set(.10+Math.random()*.13,.018,.17+Math.random()*.16);
+ p.position.set((Math.random()-.5)*3.9,.025,-57+Math.random()*64);
+ p.rotation.y=Math.random()*Math.PI*2;scene.add(p);
+}
+
+// Drifting rose petals in the air along the path and room
+const driftingPetals=[];
+for(let i=0;i<85;i++){
+ const dp=new THREE.Mesh(new THREE.SphereGeometry(1,6,5),fallenPetalMats[i%3]);
+ dp.scale.set(.085+Math.random()*.07,.012,.12+Math.random()*.08);
+ dp.position.set((Math.random()-.5)*8.5, 0.4 + Math.random()*5.2, 4 - Math.random()*56);
+ dp.userData={
+  baseX: dp.position.x,
+  speedY: 0.25 + Math.random()*0.35,
+  phase: Math.random()*Math.PI*2,
+  rotSpeed: 0.8 + Math.random()*1.4
+ };
+ scene.add(dp);
+ driftingPetals.push(dp);
+}
+
+// =========================================================================
+// ROSE PETALS SHOWER WHEN DOOR OPENS
+// =========================================================================
+const doorShowerPetals=[];
+let doorShowerActive=false, doorShowerTimer=0;
+for(let i=0;i<110;i++){
+ const sp=new THREE.Mesh(new THREE.SphereGeometry(1,6,5),fallenPetalMats[i%3]);
+ sp.scale.set(.10+Math.random()*.09,.014,.14+Math.random()*.10);
+ sp.visible=false;
+ sp.userData={
+  x: -0.55 + (Math.random()-.5)*5.2,
+  y: 3.4 + Math.random()*2.8,
+  z: -44.2 - Math.random()*6.5,
+  vy: 0.95 + Math.random()*0.95,
+  swayPhase: Math.random()*Math.PI*2,
+  rotSpd: 1.4 + Math.random()*2.2
+ };
+ sp.position.set(sp.userData.x, sp.userData.y, sp.userData.z);
+ scene.add(sp);
+ doorShowerPetals.push(sp);
+}
+
+function triggerDoorPetalShower(){
+ doorShowerActive=true;
+ doorShowerTimer=5.5;
+ doorShowerPetals.forEach((sp, idx)=>{
+  sp.visible=true;
+  sp.userData.x = -0.55 + (Math.random()-.5)*5.2;
+  sp.userData.y = 3.3 + (idx % 12)*0.22 + Math.random()*0.8;
+  sp.userData.z = -44.0 - Math.random()*6.8;
+  sp.position.set(sp.userData.x, sp.userData.y, sp.userData.z);
+ });
+}
+
+// Warm garden lanterns
+const lanterns=[];
+for(let z=4;z>-49;z-=6.5){
+ for(const side of [-1,1]){
+  const x=side*2.85;
+  const post=new THREE.Mesh(new THREE.CylinderGeometry(.045,.075,1.25,8),mat('#33262a',.35,.55));post.position.set(x,.62,z);scene.add(post);
+  const lamp=new THREE.Mesh(new THREE.BoxGeometry(.3,.36,.3),new THREE.MeshStandardMaterial({color:'#ffe7b2',emissive:'#ffad48',emissiveIntensity:2.2}));lamp.position.set(x,1.38,z);scene.add(lamp);
+  const glow=new THREE.PointLight(0xffb75f,10,7);glow.position.set(x,1.5,z);scene.add(glow);lanterns.push(glow);
+ }
+}
+
+// Modern two-storey villa, positioned at the end of the rose path
+const house=new THREE.Group();house.position.set(0,0,-48);scene.add(house);
+const ivory=mat('#f4f1e9',.72),stone=mat('#d8d0c6',.9),darkStone=mat('#b7aca3',.85),wood=mat('#63351f',.48),metal=mat('#24252b',.35,.65);
+const glass=new THREE.MeshPhysicalMaterial({color:'#c5dce0',roughness:.12,metalness:.12,transparent:true,opacity:.34,transmission:.22});
+const litGlass=new THREE.MeshStandardMaterial({color:'#ffd49a',emissive:'#d98a42',emissiveIntensity:1.65,roughness:.3});
+function box(parent,w,h,d,x,y,z,material,cast=true){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;parent.add(m);return m;
+}
+box(house,14,.35,6.3,0,.05,0,stone);
+box(house,13.5,3.65,5.6,0,2.0,-.05,ivory);
+box(house,4.0,3.75,.22,4.55,2.0,2.78,stone);
+for(let i=0;i<45;i++){
+ const x=2.65+Math.random()*3.75,y=.35+Math.random()*3.35;
+ box(house,.12+Math.random()*.25,.07+Math.random()*.16,.025,x,y,2.91,i%3?stone:darkStone,false);
+}
+function windowFront(x,y,w,h,z,curtain=true){
+ box(house,w+.18,h+.18,.12,x,y,z,metal);
+ box(house,w,h,.045,x,y,z+.09,glass,false);
+ if(curtain)box(house,w*.82,h*.88,.025,x,y,z+.12,litGlass,false);
+ box(house,.055,h,.08,x,y,z+.16,metal,false);
+ box(house,w,.055,.08,x,y,z+.16,metal,false);
+}
+windowFront(-3.45,2.05,2.55,2.55,2.82);
+windowFront(4.55,2.05,2.05,2.55,2.94);
+
+// Wooden entrance and surround
+box(house,2.25,3.55,.2,-.55,1.85,2.9,mat('#d9d1c5'),false);
+const doorPivot=new THREE.Group();doorPivot.position.set(-1.45,0,3.02);house.add(doorPivot);
+box(doorPivot,1.75,3.25,.18,.875,1.625,0,wood);
+for(const y of [.62,1.62,2.62])box(doorPivot,1.42,.68,.035,.875,y,.11,mat('#89502d'),false);
+const knob=new THREE.Mesh(new THREE.SphereGeometry(.065,12,10),mat('#d7ae70',.25,.75));knob.position.set(1.55,1.6,.16);doorPivot.add(knob);
+
+// Porch canopy and timber columns
+box(house,6.2,.22,3.25,-3.7,4.0,2.45,ivory);
+for(const x of [-6.1,-4.95])box(house,.34,3.85,.4,x,2.0,3.55,wood);
+box(house,9.7,3.75,3.5,.75,6.15,-.05,ivory);
+box(house,2.7,3.65,.15,.9,6.15,1.77,wood);
+windowFront(-1.65,6.1,2.65,2.85,1.82);
+windowFront(3.45,6.1,2.0,2.85,1.82);
+box(house,10.7,.28,4.25,.75,8.12,-.12,metal);
+box(house,10.2,.09,3.9,.75,7.96,-.12,wood);
+box(house,9.9,.22,2.0,-.95,4.18,2.85,stone);
+box(house,9.65,.07,.09,-.95,5.18,3.78,metal);
+for(let i=0;i<13;i++){
+ const x=-5.55+i*.77;
+ box(house,.045,.92,.06,x,4.72,3.78,metal,false);
+ box(house,.72,.82,.025,x+.36,4.72,3.75,glass,false);
+}
+for(const x of [-5.75,3.85]){
+ box(house,.06,.9,1.85,x,4.72,2.85,glass,false);
+ box(house,.08,.07,1.9,x,5.18,2.85,metal,false);
+}
+for(let x=-5.7;x<-.5;x+=1.15){
+ const bulb=new THREE.Mesh(new THREE.SphereGeometry(.075,10,8),new THREE.MeshStandardMaterial({color:'#fff0cf',emissive:'#ffb85d',emissiveIntensity:2.5}));
+ bulb.position.set(x,3.88,2.65);house.add(bulb);
+ const glow=new THREE.PointLight(0xffbd76,2.8,4.5);glow.position.copy(bulb.position);house.add(glow);
+}
+for(const x of [-2.05,1.05]){
+ const sconce=new THREE.Mesh(new THREE.BoxGeometry(.16,.42,.12),new THREE.MeshStandardMaterial({color:'#fff0d4',emissive:'#ffb76b',emissiveIntensity:2}));
+ sconce.position.set(x,2.25,3.02);house.add(sconce);
+ const glow=new THREE.PointLight(0xffb76b,4.2,5.5);glow.position.set(x,2.3,3.25);house.add(glow);
+}
+const sofa=mat('#b9a99d');
+box(house,2.15,.55,.72,-4.15,.65,2.65,sofa);
+box(house,2.15,.75,.25,-4.15,.95,2.95,sofa);
+for(const x of [-4.95,-3.35])box(house,.28,.72,.72,x,.48,2.65,wood);
+for(const x of [-3.8,-1.2,1.5,4.2]){
+ const light=new THREE.PointLight(0xffbd83,4,7);light.position.set(x,7.4,1.6);house.add(light);
+}
+
+// =========================================================================
+// INSIDE THE ROOM: Red Lighting, Velvet Table, Bouquet, Gift Box, Letter
+// =========================================================================
+const roomInterior=new THREE.Group();
+roomInterior.position.set(-0.55, 0, -48.5);
+scene.add(roomInterior);
+
+const roomFloor=new THREE.Mesh(new THREE.PlaneGeometry(9.6, 8.5), mat('#2a0812', .85));
+roomFloor.rotation.x=-Math.PI/2;
+roomFloor.position.set(0, 0.23, -1.6);
+roomFloor.receiveShadow=true;
+roomInterior.add(roomFloor);
+
+// Red lighting inside the room
+const redRoomLight1=new THREE.PointLight(0xff1e4d, 11, 14);
+redRoomLight1.position.set(0, 2.8, -0.8);
+roomInterior.add(redRoomLight1);
+
+const redRoomLight2=new THREE.PointLight(0xff0f3b, 10, 14);
+redRoomLight2.position.set(0, 2.4, -3.6);
+roomInterior.add(redRoomLight2);
+
+const redAccentLeft=new THREE.PointLight(0xff2e63, 7, 9);
+redAccentLeft.position.set(-2.6, 1.6, -2.0);
+roomInterior.add(redAccentLeft);
+
+const redAccentRight=new THREE.PointLight(0xff2e63, 7, 9);
+redAccentRight.position.set(2.6, 1.6, -2.0);
+roomInterior.add(redAccentRight);
+
+// Roses scattered inside the room floor
+for(let i=0;i<26;i++){
+ const rx=(Math.random()-.5)*6.8;
+ const rz=0.4 - Math.random()*4.4;
+ if(Math.abs(rx)<1.45 && rz<-2.1 && rz>-3.9) continue;
+ const r=rose(0, 0, 0, 0.58 + Math.random()*0.38);
+ r.position.set(rx, 0.56, rz);
+ r.rotation.set((Math.random()-.5)*.22, Math.random()*Math.PI*2, (Math.random()-.5)*.22);
+ roomInterior.add(r);
+}
+
+// Rose petals scattered on the room floor
+for(let i=0;i<90;i++){
+ const p=new THREE.Mesh(new THREE.SphereGeometry(1,7,5),fallenPetalMats[i%3]);
+ p.scale.set(.11+Math.random()*.12,.018,.16+Math.random()*.15);
+ p.position.set((Math.random()-.5)*7.5, 0.25, 0.6 - Math.random()*4.8);
+ p.rotation.y=Math.random()*Math.PI*2;
+ roomInterior.add(p);
+}
+
+// Luxury Velvet & Gold Table for the Letter, Bouquet & Gift Box (placed further back for full phone view)
+const velvetMat=mat('#4a081c', .75);
+const goldMat=mat('#e5b962', .28, .8);
+const tableGroup=new THREE.Group();
+tableGroup.position.set(0, 0.23, -3.05);
+roomInterior.add(tableGroup);
+
+const tableTop=new THREE.Mesh(new THREE.CylinderGeometry(1.22, 1.22, 0.08, 32), velvetMat);
+tableTop.position.y=0.72;
+tableTop.castShadow=true;
+tableTop.receiveShadow=true;
+tableGroup.add(tableTop);
+
+const tableRim=new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.025, 12, 48), goldMat);
+tableRim.rotation.x=Math.PI/2;
+tableRim.position.y=0.72;
+tableGroup.add(tableRim);
+
+const tablePillar=new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.18, 0.68, 18), goldMat);
+tablePillar.position.y=0.36;
+tableGroup.add(tablePillar);
+
+const tableBase=new THREE.Mesh(new THREE.CylinderGeometry(0.48, 0.54, 0.06, 24), goldMat);
+tableBase.position.y=0.03;
+tableGroup.add(tableBase);
+
+// Rose Bouquet on the far left side of the table (wider spacing)
+const bouquetGroup=new THREE.Group();
+bouquetGroup.position.set(-0.84, 0.78, -0.06);
+tableGroup.add(bouquetGroup);
+
+const vase=new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.105, 0.27, 18), goldMat);
+vase.position.y=0.135;
+bouquetGroup.add(vase);
+
+for(let b=0;b<7;b++){
+ const ang=(b/7)*Math.PI*2;
+ const br=rose(0, 0, 0, 0.32);
+ br.position.set(Math.cos(ang)*0.085, 0.33 + (b%2)*0.035, Math.sin(ang)*0.085);
+ br.rotation.set(Math.sin(ang)*0.25, ang, -Math.cos(ang)*0.25);
+ bouquetGroup.add(br);
+}
+const centerBouquetRose=rose(0, 0, 0, 0.36);
+centerBouquetRose.position.set(0, 0.38, 0);
+bouquetGroup.add(centerBouquetRose);
+
+// Luxury Red & Gold Gift Box on the far right side of the table (wider spacing)
+const giftGroup=new THREE.Group();
+giftGroup.position.set(0.84, 0.76, -0.04);
+giftGroup.rotation.y=-0.35;
+tableGroup.add(giftGroup);
+
+const giftBoxMesh=new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.25, 0.34), mat('#9e0b2b', .45));
+giftBoxMesh.position.y=0.125;
+giftGroup.add(giftBoxMesh);
+
+const giftLidGroup=new THREE.Group();
+giftLidGroup.position.set(0, 0.26, 0);
+giftGroup.add(giftLidGroup);
+
+const giftLid=new THREE.Mesh(new THREE.BoxGeometry(0.37, 0.055, 0.37), mat('#bf1136', .4));
+giftLidGroup.add(giftLid);
+
+const ribbon1=new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.3, 0.048), goldMat);
+ribbon1.position.y=0.15;
+giftGroup.add(ribbon1);
+
+const ribbon2=new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.3, 0.38), goldMat);
+ribbon2.position.y=0.15;
+giftGroup.add(ribbon2);
+
+// Romantic candles flanking the red letter on and beside the table
+const candleFlames=[];
+const waxMat=mat('#fff0e6', .35);
+const flameMat=new THREE.MeshBasicMaterial({color:'#ffcf70'});
+for(const [cx, cy, cz, ch] of [
+ [-0.42, 0.99, -2.82, 0.22],
+ [0.42, 0.99, -2.82, 0.24],
+ [-1.52, 0.23, -2.95, 0.34],
+ [1.52, 0.23, -2.95, 0.36]
+]){
+ const cGroup=new THREE.Group();
+ cGroup.position.set(cx, cy, cz);
+ const body=new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.065, ch, 12), waxMat);
+ body.position.y=ch/2;
+ cGroup.add(body);
+ const flame=new THREE.Mesh(new THREE.SphereGeometry(0.028, 8, 8), flameMat);
+ flame.scale.set(0.7, 1.5, 0.7);
+ flame.position.y=ch+0.04;
+ cGroup.add(flame);
+ roomInterior.add(cGroup);
+ candleFlames.push(flame);
+}
+
+// Interactive Soft Dark Maroon Envelope (Chithir Kham) above the velvet table
+const envelopeGroup=new THREE.Group();
+envelopeGroup.position.set(0, 1.48, -3.02);
+roomInterior.add(envelopeGroup);
+
+const envMaroonMat=new THREE.MeshStandardMaterial({
+ color:'#5c1226', emissive:'#330612', emissiveIntensity:.45, roughness:.48, metalness:.06
+});
+const envFlapMat=new THREE.MeshStandardMaterial({
+ color:'#6e172f', emissive:'#3d0816', emissiveIntensity:.5, roughness:.44, metalness:.06
+});
+const envSealMat=new THREE.MeshStandardMaterial({
+ color:'#7d1b36', emissive:'#470a1b', emissiveIntensity:.55, roughness:.4, metalness:.08
+});
+
+const envBody=new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.76, 0.08), envMaroonMat);
+envBody.castShadow=true;
+envelopeGroup.add(envBody);
+
+const envHeart=new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 12), envSealMat);
+envHeart.scale.set(1.1, 1.0, 0.6);
+envHeart.position.set(0, 0.02, 0.055);
+envelopeGroup.add(envHeart);
+
+const flapPivot=new THREE.Group();
+flapPivot.position.set(0, 0.38, 0.04);
+envelopeGroup.add(flapPivot);
+
+const flapShape=new THREE.Shape();
+flapShape.moveTo(-0.56, 0);
+flapShape.lineTo(0.56, 0);
+flapShape.lineTo(0, -0.41);
+flapShape.closePath();
+const flapGeo=new THREE.ShapeGeometry(flapShape);
+const flapMesh=new THREE.Mesh(flapGeo, envFlapMat);
+flapMesh.position.set(0, 0, 0.005);
+flapPivot.add(flapMesh);
+
+const letterGlow=new THREE.PointLight(0x801834, 2.4, 5.2);
+letterGlow.position.set(0, 1.5, -2.6);
+roomInterior.add(letterGlow);
+
+// Interior ceiling lights and window glow
+const interiorBulbs=[];
+for(const x of [-3.8,-1.3,1.3,3.8]){
+ const bulb=new THREE.Mesh(new THREE.SphereGeometry(.13,12,10),new THREE.MeshStandardMaterial({color:'#fff4d7',emissive:'#ffbd70',emissiveIntensity:3.8,roughness:.2}));
+ bulb.position.set(x,3.25,-49.2);scene.add(bulb);interiorBulbs.push(bulb.material);
+ const glow=new THREE.PointLight(0xffc47d,5.5,8);glow.position.set(x,3.0,-49.0);scene.add(glow);
+}
+for(const x of [-3.45,4.55]){
+ const panel=new THREE.Mesh(new THREE.PlaneGeometry(1.8,2.2),new THREE.MeshBasicMaterial({color:'#ffd99b',transparent:true,opacity:.32,side:THREE.DoubleSide}));
+ panel.position.set(x,2.05,-45.0);scene.add(panel);
+}
+
+// Grand inverted-U entrance gate, densely wrapped in vivid red roses.
+const roseGate=new THREE.Group();
+roseGate.position.set(-.55,0,4.05);
+const gateMetal=mat('#4a2633',.36,.48);
+for(const x of [-2.75,2.75]){
+ const post=new THREE.Mesh(new THREE.BoxGeometry(.34,5.35,.42),gateMetal);
+ post.position.set(x,2.675,0);post.castShadow=true;roseGate.add(post);
+}
+const gateTop=new THREE.Mesh(new THREE.BoxGeometry(5.82,.38,.44),gateMetal);
+gateTop.position.set(0,5.28,0);gateTop.castShadow=true;roseGate.add(gateTop);
+for(const side of [-1,1]){
+ for(let i=0;i<23;i++){
+  const r=rose(side*(2.75+(Math.random()-.5)*.22),.16+i*.225,(Math.random()-.5)*.24,.66+Math.random()*.25);
+  roseGate.add(r);
+ }
+ for(let i=0;i<12;i++){
+  const r=rose(side*(2.48+(Math.random()-.5)*.18),.3+i*.39,.18,.43+Math.random()*.19);
+  roseGate.add(r);
+ }
+}
+for(let i=0;i<38;i++){
+ const x=-2.82+i*(5.64/37);
+ const r=rose(x,5.28+(Math.random()-.5)*.2,(Math.random()-.5)*.25,.67+Math.random()*.24);
+ roseGate.add(r);
+ if(i%2===0){
+  const extra=rose(x,5.02,.2,.4+Math.random()*.14);roseGate.add(extra);
+ }
+}
+const redBulbMat=new THREE.MeshStandardMaterial({color:'#ff3154',emissive:'#ff123d',emissiveIntensity:3.6,roughness:.22});
+const gateLights=[];
+const bulbPoints=[];
+for(const side of [-1,1]) for(let i=0;i<=20;i++) bulbPoints.push([side*3.0,.18+i*.255,.27]);
+for(let i=0;i<=32;i++) bulbPoints.push([-2.9+i*(5.8/32),5.58,.27]);
+bulbPoints.forEach(([x,y,z],i)=>{
+ const bulb=new THREE.Mesh(new THREE.SphereGeometry(.065,10,8),redBulbMat);
+ bulb.position.set(x,y,z);roseGate.add(bulb);
+ if(i%8===0){const glow=new THREE.PointLight(0xff2349,2.4,3.8);glow.position.set(x,y,z+.12);roseGate.add(glow);gateLights.push(glow);}
+});
+
+// Golden Neon Initials Sign on top of the Rose Gate
+const signCanvas=document.createElement('canvas');
+signCanvas.width=512; signCanvas.height=160;
+const sCtx=signCanvas.getContext('2d');
+sCtx.clearRect(0,0,512,160);
+sCtx.font='bold 84px Georgia, serif';
+sCtx.textAlign='center';
+sCtx.textBaseline='middle';
+sCtx.shadowColor='#ff4d88';
+sCtx.shadowBlur=26;
+sCtx.fillStyle='#ffe8a3';
+sCtx.fillText(GATE_TEXT, 256, 82);
+
+const signTex=new THREE.CanvasTexture(signCanvas);
+signTex.colorSpace=THREE.SRGBColorSpace;
+const signMesh=new THREE.Mesh(
+ new THREE.PlaneGeometry(3.2, 1.0),
+ new THREE.MeshBasicMaterial({map:signTex, transparent:true, side:THREE.DoubleSide})
+);
+signMesh.position.set(0, 6.22, 0.15);
+roseGate.add(signMesh);
+
+scene.add(roseGate);
+
+// Interior hints visible through doorway after it opens
+const roomGlow=new THREE.PointLight(0xff2a5f,3,18);roomGlow.position.set(-0.55,2.5,-50);scene.add(roomGlow);
+
+// Floating dust
+const dustPositions=[];for(let i=0;i<160;i++)dustPositions.push((Math.random()-.5)*15,Math.random()*8,-Math.random()*55);
+const dustGeo=new THREE.BufferGeometry();dustGeo.setAttribute('position',new THREE.Float32BufferAttribute(dustPositions,3));
+const dust=new THREE.Points(dustGeo,new THREE.PointsMaterial({color:0xffc4d6,size:.065,transparent:true,opacity:.7}));scene.add(dust);
+
+// Heart burst effect & Touch/Click Heart Sparkles
+const heartsLayer=document.querySelector('#heartsLayer');
+function spawnHeartsBurst(count=22){
+ const emojis=['❤️','💖','🌹','💕','✨'];
+ for(let i=0;i<count;i++){
+  const el=document.createElement('span');
+  el.className='floating-heart';
+  el.textContent=emojis[i % emojis.length];
+  el.style.left=(8 + Math.random()*84) + '%';
+  el.style.setProperty('--drift', ((Math.random()-.5)*140) + 'px');
+  el.style.setProperty('--dur', (2.8 + Math.random()*1.8) + 's');
+  el.style.animationDelay=(Math.random()*0.45) + 's';
+  heartsLayer.appendChild(el);
+  setTimeout(()=>el.remove(), 5200);
+ }
+}
+
+function spawnTouchSparkles(x, y, count=7){
+ const icons=['💖','❤️','✨','✦','💕'];
+ for(let i=0;i<count;i++){
+  const sp=document.createElement('span');
+  sp.className='touch-sparkle';
+  sp.textContent=icons[(i + Math.floor(Math.random()*icons.length)) % icons.length];
+  const angle = (i / count) * Math.PI * 2 + (Math.random()-.5)*0.5;
+  const dist = 36 + Math.random()*52;
+  const tx = Math.cos(angle) * dist;
+  const ty = Math.sin(angle) * dist - 22;
+  sp.style.left = x + 'px';
+  sp.style.top = y + 'px';
+  sp.style.setProperty('--tx', tx.toFixed(1) + 'px');
+  sp.style.setProperty('--ty', ty.toFixed(1) + 'px');
+  sp.style.setProperty('--rot', ((Math.random()-.5)*90).toFixed(0) + 'deg');
+  sp.style.setProperty('--sz', (0.85 + Math.random()*0.55).toFixed(2) + 'rem');
+  sp.style.setProperty('--dur', (0.75 + Math.random()*0.35).toFixed(2) + 's');
+  document.body.appendChild(sp);
+  setTimeout(()=>sp.remove(), 1200);
+ }
+}
+
+document.addEventListener('pointerdown', (e)=>{
+ if(e.target.closest('button')) return;
+ spawnTouchSparkles(e.clientX, e.clientY, 7);
+});
+
+// Room toast helper for Gift Box & Bouquet
+const roomNoteToast=document.querySelector('#roomNoteToast');
+let roomNoteTimer=null;
+function showRoomNote(msg){
+ roomNoteToast.textContent=msg;
+ roomNoteToast.classList.add('show');
+ if(roomNoteTimer) clearTimeout(roomNoteTimer);
+ roomNoteTimer=setTimeout(()=>{
+  roomNoteToast.classList.remove('show');
+ }, 3800);
+}
+
+// Typewriter helper for the letter text (fast speed + Skip Animation)
+const fullLetterMessage =
+`আসসালামু আলাইকুম! আশা করি, আপনি ভালো আছেন।
+পরিচিত হই; আমি জিয়ান তাহসিন। সবাই অবশ্য জিয়ান বলেই ডাকে। কিছু মনে না করলে আপনার কাছে মনের কিছু কথা নিবেদন করতে চাই। আশা করি, আমার লেখার প্রতিটি শব্দ একটু সময় নিয়ে পড়বেন।
+
+সত্যি বলতে, আপনাকে বেশ কিছুদিন ধরেই আমার চোখে পড়েছে। আপনার ব্যক্তিত্ব, চলাফেরা আর উপস্থিতির মাঝে কেমন যেন এক অদ্ভুত আপনত্ব খুঁজে পাই। যদিও আপনার অনুমতি ছাড়া আপনাকে এভাবে লক্ষ্য করার জন্য আন্তরিকভাবে দুঃখিত। জানি না কেন, তবে আপনাকে দেখে মনে হয়েছে, এই মানুষটির সঙ্গে হয়তো খুব সুন্দর একটি বন্ধুত্ব গড়ে তোলা সম্ভব।
+
+আমার বন্ধু-বান্ধবের সংখ্যা বরাবরই বেশ সীমিত। জীবনে এমন কোনো বিশেষ বন্ধু নেই, যাকে নির্দ্বিধায় Bestfriend বলে সম্বোধন করতে পারি। মেয়েদের সঙ্গে আমার কখনোই মেশা হয়ে ওঠেনি। তবে আপনাকে দেখার পর কেন জানি মনে হলো, আপনার সঙ্গে যদি একটি সুন্দর বন্ধুত্ব গড়ে উঠত, তাহলে হয়তো আমার জীবনের গল্পে এক নতুন অধ্যায়ের সূচনা হতো।
+
+আমি জানি না, আপনার কাছে বন্ধুত্বের সংজ্ঞা ঠিক কী। তবে আমার কাছে বন্ধুত্ব মানে কেবল দুজন মানুষের কথোপকথন কিংবা একসঙ্গে সময় কাটানো নয়; বন্ধুত্ব মানে এমন একটি নির্ভরতার আশ্রয়, যেখানে কোনো দ্বিধা কিংবা সংকোচ ছাড়াই মনের আনন্দ, বিষণ্ণতা, অভিমান আর অব্যক্ত কথাগুলো ভাগ করে নেওয়া যায়। যেখানে একজন অন্যজনকে বিচার করার পরিবর্তে বোঝার চেষ্টা করে, আর দূরত্ব কিংবা ব্যস্ততার মাঝেও পারস্পরিক শ্রদ্ধা ও বিশ্বাস অটুট থাকে।
+
+এ জীবনের পথচলায় কত মানুষের সঙ্গেই তো পরিচয় হয়! কেউ আসে ক্ষণিকের অতিথি হয়ে, কেউবা সময়ের স্রোতে হারিয়ে যায়। অথচ কিছু মানুষের সঙ্গে পরিচয় হওয়ার পর মনে হয়, জীবনের গল্পে এমন একটি চরিত্রের উপস্থিতি বোধহয় শুরু থেকেই কাম্য ছিল। আপনাকে আমার ঠিক তেমনই একজন বলে মনে হয়েছে। হয়তো এটি নিছকই আমার অনুভূতি, তবুও সেই অনুভূতির ওপর ভর করেই আজ আপনার কাছে একটুখানি আবদার নিয়ে উপস্থিত হয়েছি। আমি চাই, আমাদের বন্ধুত্বের ভিত্তি হোক নিখাদ আন্তরিকতা, পারস্পরিক বিশ্বাস, অগাধ সম্মান আর একটুখানি মায়া। যেখানে কোনো স্বার্থ থাকবে না, থাকবে না কোনো অযাচিত প্রত্যাশা; বরং থাকবে একে অপরের প্রতি সুন্দর ব্যবহার, সহযোগিতা এবং বন্ধুত্বটুকু যত্ন করে আগলে রাখার মানসিকতা। হয়তো আজকের এই সামান্য পরিচয়ই কোনো একদিন আমাদের জীবনের অসংখ্য সুন্দর স্মৃতির কারণ হয়ে উঠবে। তাই আবারও অত্যন্ত বিনয়ের সঙ্গে প্রশ্নটি করতে চাই—আপনি কি আমার Bestfriend হবেন? 🥹
+
+আপনার সম্মতি থাকলে বন্ধুত্বের ছোট্ট খাতায় আপনার নামটি বিশেষ একজন হিসেবে লিখে রাখতে চাই। কী বলেন, অচেনা দুটি মানুষের এই ছোট্ট পরিচয়কে আমরা কি একসঙ্গে একটি সুন্দর বন্ধুত্বের গল্পে রূপ দিতে পারি?
+
+অপনার সামনে গিয়ে নিজের মনের বহিঃপ্রকাশ করতে পরিনি, সে সাহস আমার মধ্যে নেই, তাই প্রোগ্রামিং এর মাধ্যেমে আপনার কাছে নিজের মনের কথাটুকু পৌছোলাম। ভুল ত্রুটি হলে মাফ করে দিবেন 😔❤️‍🩹।
+
+পরিশেষে, একটি কথাই বলতে চাই—আমার এই প্রস্তাবে আপনার সিদ্ধান্ত যা-ই হোক না কেন, আমি সেটিকে সর্বোচ্চ সম্মান করব। আপনার ওপর কোনো ধরনের চাপ কিংবা প্রত্যাশা রাখতে চাই না। বন্ধুত্ব কখনো জোর করে তৈরি হয় না; এটি গড়ে ওঠে দুজন মানুষের স্বতঃস্ফূর্ত সম্মতি, বিশ্বাস আর আন্তরিকতায়। তাই আপনার মনের ইচ্ছাটুকুই আমার কাছে সর্বাধিক গুরুত্বপূর্ণ। আপনার সুন্দর একটি উত্তরের অপেক্ষায় রইলাম। 🥺🥀
+
+𝑾𝒊𝒍𝒍 𝒀𝒐𝒖 𝑩𝒆 𝑴𝒊𝒏𝒆 𝑩𝒆𝒔𝒕𝒊𝒆, 𝑺𝒂𝒚𝒎𝒂 ? 🥺❤️‍🩹`;
+
+let typeTimer=null;
+const letterTextEl=document.querySelector('#letterText');
+const skipAnimBtn=document.querySelector('#skipAnimBtn');
+
+function finishLetterAnimation(){
+ if(typeTimer){
+  clearInterval(typeTimer);
+  typeTimer=null;
+ }
+ letterTextEl.textContent=fullLetterMessage;
+ skipAnimBtn.style.display='none';
+}
+
+function typeLetterMessage(text){
+ if(typeTimer) clearInterval(typeTimer);
+ letterTextEl.textContent='';
+ skipAnimBtn.style.display='inline-block';
+ let i=0;
+ typeTimer=setInterval(()=>{
+  letterTextEl.textContent += text.charAt(i);
+  i++;
+  if(i >= text.length){
+   clearInterval(typeTimer);
+   typeTimer=null;
+   skipAnimBtn.style.display='none';
+  }
+ }, 15);
+}
+
+skipAnimBtn.addEventListener('click', finishLetterAnimation);
+
+// Raycaster & 360° Touch/Mouse Look-Around inside the room
+const raycaster=new THREE.Raycaster();
+const pointer=new THREE.Vector2();
+const letterModal=document.querySelector('#letterModal');
+const closeLetterBtn=document.querySelector('#closeLetter');
+
+let envelopeOpened=false, flapTargetAngle=0, giftOpened=false, giftLidTargetY=0.26;
+let lookYaw=0, lookPitch=0, isDragging=false, dragMoved=false, prevX=0, prevY=0;
+
+function openLetterModal(){
+ flapTargetAngle = -Math.PI * 0.72;
+ envelopeOpened = true;
+ letterModal.classList.add('open');
+ typeLetterMessage(fullLetterMessage);
+ spawnHeartsBurst(18);
+ document.querySelector('#hint').textContent='Reading your letter… ♡';
+}
+
+closeLetterBtn.addEventListener('click', ()=>{
+ if(typeTimer){
+  clearInterval(typeTimer);
+  typeTimer=null;
+ }
+ letterModal.classList.remove('open');
+ document.querySelector('#hint').textContent='Drag to look around the room ♡';
+});
+letterModal.addEventListener('click', (e)=>{
+ if(e.target === letterModal) closeLetterBtn.click();
+});
+
+function getRoomHitObject(clientX, clientY){
+ const rect = canvas.getBoundingClientRect();
+ pointer.x = ((clientX - rect.left) / rect.width) * 2 - 1;
+ pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
+ raycaster.setFromCamera(pointer, camera);
+
+ if(raycaster.intersectObjects(envelopeGroup.children, true).length > 0) return 'envelope';
+ if(raycaster.intersectObjects(giftGroup.children, true).length > 0) return 'gift';
+ if(raycaster.intersectObjects(bouquetGroup.children, true).length > 0) return 'bouquet';
+ return null;
+}
+
+canvas.addEventListener('pointerdown', (e)=>{
+ if(mode !== 'surprise' || letterModal.classList.contains('open')) return;
+ isDragging=true;
+ dragMoved=false;
+ prevX=e.clientX;
+ prevY=e.clientY;
+});
+
+canvas.addEventListener('pointermove', (e)=>{
+ if(mode !== 'surprise' || letterModal.classList.contains('open')){
+  canvas.style.cursor = 'default';
+  return;
+ }
+ if(isDragging){
+  const dx = e.clientX - prevX;
+  const dy = e.clientY - prevY;
+  if(Math.abs(dx) > 4 || Math.abs(dy) > 4) dragMoved=true;
+  lookYaw = Math.max(-1.45, Math.min(1.45, lookYaw - dx * 0.0045));
+  lookPitch = Math.max(-0.45, Math.min(0.55, lookPitch - dy * 0.0035));
+  prevX=e.clientX;
+  prevY=e.clientY;
+  return;
+ }
+ const hitType = getRoomHitObject(e.clientX, e.clientY);
+ canvas.style.cursor = hitType ? 'pointer' : 'grab';
+});
+
+canvas.addEventListener('pointerup', (e)=>{
+ if(mode !== 'surprise' || letterModal.classList.contains('open')){
+  isDragging=false;
+  return;
+ }
+ isDragging=false;
+ if(!dragMoved){
+  const hitType = getRoomHitObject(e.clientX, e.clientY);
+  if(hitType === 'envelope'){
+   openLetterModal();
+  }else if(hitType === 'gift'){
+   giftOpened = !giftOpened;
+   giftLidTargetY = giftOpened ? 0.35 : 0.26;
+   showRoomNote('এই ছোট্ট উপহারটা শুধুই আপনার হাসির জন্য—কোনো বিশেষ কারণ ছাড়াই! 🎁✨');
+   spawnTouchSparkles(e.clientX, e.clientY, 12);
+   spawnHeartsBurst(8);
+  }else if(hitType === 'bouquet'){
+   showRoomNote('প্রতিটি গোলাপের মতোই আমাদের পরিচিতিটাও সুন্দর হোক। 🌹');
+   spawnTouchSparkles(e.clientX, e.clientY, 10);
+  }
+ }
+});
+
+let mode='intro',started=false,beginAt=0,doorOpened=false;
+const startBtn=document.querySelector('#start');
+const hintEl=document.querySelector('#hint');
+
+function begin(){
+ if(started)return;started=true;mode='journey';beginAt=performance.now();startBtn.hidden=true;
+ document.querySelector('#copy').classList.add('hide');
+ hintEl.textContent='Follow the rose path to your beautiful home…';
+ if(musicEnabled) startRomanticMusic();
+}
+function finish(){
+ mode='surprise';
+ if(!doorOpened){doorOpened=true;doorPivot.rotation.y=-1.35;triggerDoorPetalShower();}
+ roomGlow.intensity=18;
+ hintEl.textContent='Tap letter, gift, or roses (drag to look) ♡';
+}
+startBtn.addEventListener('click',begin);
+
+const clock=new THREE.Clock();
+let prevTime=0;
+function animate(now){
+ requestAnimationFrame(animate);
+ const t=clock.getElapsedTime();
+ const dt=Math.min(t - prevTime, 0.05);
+ prevTime=t;
+
+ roses.forEach((r,i)=>{r.rotation.z=Math.sin(t*1.05+i*.7)*.025;});
+ lanterns.forEach((l,i)=>{l.intensity=9.5+Math.sin(t*2.1+i)*1.15;});
+ gateLights.forEach((l,i)=>{l.intensity=2.0+Math.sin(t*2.8+i)*.45;});
+ interiorBulbs.forEach((m,i)=>{m.emissiveIntensity=3.5+Math.sin(t*1.6+i)*.25;});
+ dust.position.y=Math.sin(t*.25)*.22;
+
+ shootingStars.forEach((st)=>{
+  const d=st.userData;
+  if(!d.active){
+   d.cooldown -= dt;
+   if(d.cooldown <= 0){
+    d.active=true;
+    d.life=0;
+    st.position.set(16 + Math.random()*14, 15 + Math.random()*7, -28 - Math.random()*18);
+   }
+  }else{
+   d.life += dt;
+   st.position.x += d.vx * dt;
+   st.position.y += d.vy * dt;
+   st.material.opacity = Math.sin(Math.min(d.life / 1.1, 1) * Math.PI) * 0.9;
+   if(d.life >= 1.1){
+    d.active=false;
+    st.material.opacity=0;
+    d.cooldown = 4 + Math.random()*6;
+   }
+  }
+ });
+
+ fireflies.forEach((ff)=>{
+  const {baseX, baseY, baseZ, phase, speed} = ff.userData;
+  ff.position.x = baseX + Math.sin(t*speed + phase)*0.65;
+  ff.position.y = baseY + Math.cos(t*speed*1.3 + phase)*0.35;
+  ff.position.z = baseZ + Math.sin(t*speed*0.8 + phase)*0.5;
+  ff.material.opacity = 0.35 + (Math.sin(t*3.2 + phase) + 1) * 0.32;
+ });
+
+ driftingPetals.forEach((dp)=>{
+  const {baseX, speedY, phase, rotSpeed} = dp.userData;
+  dp.position.x = baseX + Math.sin(t*1.1 + phase)*0.45;
+  dp.position.y -= speedY * 0.016;
+  if(dp.position.y < 0.25) dp.position.y = 5.0;
+  dp.rotation.x += rotSpeed * 0.015;
+  dp.rotation.y += rotSpeed * 0.012;
+ });
+
+ // Door open rose petals shower
+ if(doorShowerActive){
+  doorShowerTimer -= dt;
+  doorShowerPetals.forEach((sp)=>{
+   const d=sp.userData;
+   d.y -= d.vy * dt;
+   if(d.y < 0.26 && doorShowerTimer > 0.6){
+    d.y = 3.5 + Math.random()*0.9;
+    d.x = -0.55 + (Math.random()-.5)*5.2;
+   }
+   sp.position.set(
+    d.x + Math.sin(t*2.4 + d.swayPhase)*0.35,
+    Math.max(0.26, d.y),
+    d.z
+   );
+   sp.rotation.x += d.rotSpd * dt;
+   sp.rotation.y += d.rotSpd * 0.8 * dt;
+  });
+  if(doorShowerTimer <= 0){
+   doorShowerActive=false;
+   doorShowerPetals.forEach((sp)=>{ sp.visible=false; });
+  }
+ }
+
+ candleFlames.forEach((fl, idx)=>{
+  const flick = 1 + Math.sin(t*13 + idx*2.1)*0.18 + Math.cos(t*7.5 + idx)*0.1;
+  fl.scale.set(0.7*flick, 1.5*flick, 0.7*flick);
+ });
+
+ if(!envelopeOpened){
+  envelopeGroup.position.y = 1.48 + Math.sin(t*2.2)*.05;
+  envelopeGroup.rotation.y = Math.sin(t*1.1)*.08;
+ }
+ flapPivot.rotation.x += (flapTargetAngle - flapPivot.rotation.x) * 0.12;
+ giftLidGroup.position.y += (giftLidTargetY - giftLidGroup.position.y) * 0.12;
+ giftLidGroup.rotation.z += ((giftOpened ? -0.18 : 0) - giftLidGroup.rotation.z) * 0.12;
+
+ redRoomLight1.intensity = 10.5 + Math.sin(t*2.4)*1.4;
+ redRoomLight2.intensity = 9.5 + Math.cos(t*2.0)*1.3;
+
+ if(mode==='intro'){
+  camera.position.set(Math.sin(t*.09)*.25,5.1+Math.sin(t*.22)*.06,18-Math.min(t*.18,1.5));
+  camera.lookAt(0,3,-10);
+ }else if(mode==='journey'){
+  const elapsed=(now-beginAt)/1000,p=Math.min(elapsed/13,1),ease=p*p*(3-2*p);
+  camera.position.set(Math.sin(elapsed*.18)*.05,2.35-ease*.25,18-ease*57);
+  camera.lookAt(0,2.05,camera.position.z-10);
+  if(elapsed>10&&!doorOpened){doorOpened=true;doorPivot.rotation.y=-1.35;triggerDoorPetalShower();}
+  if(elapsed>13)finish();
+ }else{
+  camera.position.lerp(new THREE.Vector3(-0.55, 2.02, -47.25), .03);
+  const lookDist = 4.35;
+  const tx = -0.55 + Math.sin(lookYaw) * lookDist;
+  const ty = 1.08 + Math.sin(lookPitch) * lookDist;
+  const tz = -47.25 - Math.cos(lookYaw) * lookDist;
+  camera.lookAt(tx, ty, tz);
+ }
+ renderer.render(scene,camera);
+}
+requestAnimationFrame(animate);
+addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+ renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+});
+</script>
+</body>
+</html>
